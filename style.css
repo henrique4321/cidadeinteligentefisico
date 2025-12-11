@@ -1,0 +1,157 @@
+/* Painel físico — visual metálico e botões 3D */
+:root{
+  --bg:#0b0b0c;
+  --plate:#2b2e30;
+  --metal-dark:#161718;
+  --accent-fire:#d83a2d;
+  --accent-samu:#f0b84a;
+  --accent-pol:#2f86ff;
+  --led-on:#39d353;
+  --led-off:#3a3a3a;
+  --muted:#b7bfc3;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme: dark;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Page */
+html,body{height:100%;margin:0;background:
+  radial-gradient(circle at 10% 8%, rgba(216,58,45,0.06), transparent 20%),
+  linear-gradient(180deg,#070707,#0b0b0c);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  color:#eef2f3;
+}
+
+/* Panel shell (like a physical box) */
+.panel-shell{
+  width:980px; max-width:98vw;
+  border-radius:14px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+  background: linear-gradient(180deg,#0f1112 0%, #0c0d0e 100%);
+  padding:18px;
+  display:flex;flex-direction:column;gap:14px;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Top */
+.panel-top{
+  display:flex;justify-content:space-between;align-items:center;padding:8px 10px;
+  border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.05));
+  border:1px solid rgba(255,255,255,0.02);
+}
+.panel-brand{display:flex;align-items:center;gap:12px}
+.plate-badge{
+  width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,var(--accent-fire),#9f291f);
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:white;box-shadow:0 8px 20px rgba(216,58,45,0.18)
+}
+.title-wrap h1{margin:0;font-size:16px}
+.muted{color:var(--muted);font-size:12px;opacity:0.9}
+
+/* Layout */
+.body{display:flex;gap:18px;align-items:flex-start}
+.metal-plate{
+  position:relative;flex:0 0 600px;background:
+    linear-gradient(180deg,#2f3335,#232627);
+  border-radius:10px;padding:18px 18px 28px;border:2px solid rgba(255,255,255,0.03);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.02), 0 8px 30px rgba(0,0,0,0.6);
+}
+
+/* screws */
+.screw{width:18px;height:18px;background:radial-gradient(circle at 35% 30%, rgba(255,255,255,0.14), rgba(0,0,0,0.5));
+  position:absolute;border-radius:50%;box-shadow:inset 0 2px 3px rgba(255,255,255,0.05)}
+.screw-tl{top:8px;left:8px}
+.screw-tr{top:8px;right:8px}
+.screw-bl{bottom:8px;left:8px}
+.screw-br{bottom:8px;right:8px}
+
+/* Buttons row */
+.buttons-row{display:flex;gap:18px;justify-content:center;align-items:flex-end;padding-top:6px}
+.physical-btn-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;width:180px}
+
+/* Physical button base (3D effect) */
+.physical-btn{
+  --size:138px;
+  width:var(--size);height:var(--size);
+  border-radius:999px;
+  border:0;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;
+  transform:translateY(0);
+  transition:transform .06s ease, box-shadow .08s ease;
+  box-shadow:
+    0 18px 30px rgba(0,0,0,0.6),
+    inset 0 -8px 18px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.03);
+  outline: none;
+  user-select:none;
+}
+
+/* faces & colors */
+.physical-btn .btn-face{position:relative;z-index:3;font-weight:900;letter-spacing:0.6px}
+.physical-btn .label-small{position:absolute;right:8px;bottom:8px;font-size:11px;color:rgba(255,255,255,0.85);z-index:4;opacity:0.9}
+.physical-btn.police{
+  background: radial-gradient(circle at 30% 20%, #4b8efb, #1f5fd8 60%, #103a8f);
+  color: #e3f0ff;
+  border: 6px solid rgba(255,255,255,0.03);
+}
+.physical-btn.fire{
+  background: radial-gradient(circle at 30% 20%, #ff6b56, #d83a2d 60%, #a61b16);
+  color: #fff6f5;
+  border: 6px solid rgba(255,255,255,0.03);
+}
+.physical-btn.samu{
+  background: radial-gradient(circle at 30% 20%, #ffd869, #f0b84a 60%, #c48a20);
+  color: #2a1a00;
+  border: 6px solid rgba(255,255,255,0.03);
+}
+
+/* pressed visual (short press) */
+.physical-btn:active{transform:translateY(6px);box-shadow:0 6px 12px rgba(0,0,0,0.6)}
+
+/* press ring (progress indicator around button) */
+.press-ring{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;opacity:0.0;pointer-events:none}
+.press-ring circle{fill:none;stroke:rgba(255,255,255,0.06);stroke-width:6;stroke-dasharray:280;stroke-dashoffset:280;transition:stroke-dashoffset .12s linear,opacity .12s}
+.physical-btn.holding .press-ring{opacity:1}
+.physical-btn.holding .press-ring circle{stroke:rgba(255,255,255,0.28)}
+
+/* small description under each button */
+.btn-desc{font-size:12px;color:var(--muted);text-align:center}
+
+/* status plate */
+.status-plate{margin-top:14px;padding:10px;border-radius:8px;background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.02)}
+.status-line{font-size:13px;margin-bottom:6px}
+
+/* right column */
+.right-col{flex:1;display:flex;flex-direction:column;gap:12px}
+.tracking-box, .log-box{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.02)}
+.tracking-list{list-style:none;padding:0;margin:0;max-height:220px;overflow:auto}
+.tracking-list li{padding:8px;border-radius:6px;margin-bottom:6px;background:rgba(0,0,0,0.18);font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.tracking-list li .meta{font-size:12px;color:var(--muted)}
+.empty{color:var(--muted)}
+
+/* logs */
+.logs{height:140px;overflow:auto;background:rgba(0,0,0,0.12);padding:8px;border-radius:6px;font-size:12px;color:var(--muted)}
+
+/* small controls */
+.controls-row{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:6px}
+.ctrl{padding:8px 12px;border-radius:8px;border:0;background:rgba(255,255,255,0.03);color:var(--muted);cursor:pointer}
+
+/* leds */
+.indicators{display:flex;gap:12px;align-items:center}
+.indicator{display:flex;gap:8px;align-items:center}
+.led{width:12px;height:12px;border-radius:50%;box-shadow:0 4px 10px rgba(0,0,0,0.6);border:1px solid rgba(0,0,0,0.5)}
+.led-on{background:radial-gradient(circle at 30% 30%, #b6ffcf, var(--led-on));box-shadow:0 6px 18px rgba(57,211,83,0.18)}
+.led-off{background:var(--led-off);opacity:0.6}
+
+/* footer */
+.panel-foot{text-align:center;padding:6px 8px;font-size:12px;color:var(--muted)}
+
+/* accessibility focus */
+.physical-btn:focus{box-shadow:0 0 0 4px rgba(200,30,20,0.12)}
+
+/* responsive */
+@media (max-width:880px){
+  .body{flex-direction:column}
+  .physical-btn{--size:110px}
+  .panel-shell{padding:12px}
+}
+

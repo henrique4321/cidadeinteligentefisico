@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Painel de Rua — Botões Físicos (Bombeiro / SAMU / Polícia)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="panel-shell" role="application" aria-label="Painel de emergência de rua">
+    <header class="panel-top">
+      <div class="panel-brand">
+        <div class="plate-badge">EMG</div>
+        <div class="title-wrap">
+          <h1>Painel de Emergência</h1>
+          <small class="muted">Equipamento de rua — botão físico</small>
+        </div>
+      </div>
+
+      <div class="indicators" aria-hidden="true">
+        <div class="indicator">
+          <div id="netLed" class="led led-off" aria-hidden="true"></div>
+          <small id="netText">Offline</small>
+        </div>
+        <div class="indicator">
+          <div id="powerLed" class="led led-on" aria-hidden="true"></div>
+          <small>Energia</small>
+        </div>
+      </div>
+    </header>
+
+    <section class="body">
+      <div class="metal-plate" role="group" aria-label="Painel de botões">
+        <!-- screws -->
+        <div class="screw screw-tl"></div>
+        <div class="screw screw-tr"></div>
+        <div class="screw screw-bl"></div>
+        <div class="screw screw-br"></div>
+
+        <!-- physical buttons row -->
+        <div class="buttons-row">
+          <div class="physical-btn-wrap">
+            <button id="physPolice" class="physical-btn police" aria-label="Botão Polícia" tabindex="0" data-key="P">
+              <span class="btn-face">POLÍCIA</span>
+              <span class="label-small">P</span>
+              <svg class="press-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" /></svg>
+            </button>
+            <div class="btn-desc">Botão policial</div>
+          </div>
+
+          <div class="physical-btn-wrap">
+            <button id="physFire" class="physical-btn fire" aria-label="Botão Bombeiro" tabindex="0" data-key="B">
+              <span class="btn-face">BOMBEIRO</span>
+              <span class="label-small">B</span>
+              <svg class="press-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" /></svg>
+            </button>
+            <div class="btn-desc">Botão de incêndio</div>
+          </div>
+
+          <div class="physical-btn-wrap">
+            <button id="physSamu" class="physical-btn samu" aria-label="Botão SAMU" tabindex="0" data-key="M">
+              <span class="btn-face">SAMU</span>
+              <span class="label-small">M</span>
+              <svg class="press-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" /></svg>
+            </button>
+            <div class="btn-desc">Botão médico</div>
+          </div>
+        </div>
+
+        <!-- real-world style status plate -->
+        <div class="status-plate" aria-live="polite">
+          <div class="status-line"><strong>Status Sistema:</strong> <span id="sysStatus">Pronto</span></div>
+          <div class="status-line small muted">Pressione e segure 1,5s para confirmar. Atalho: P (Polícia) / B (Bombeiro) / M (SAMU)</div>
+        </div>
+      </div>
+
+      <aside class="right-col">
+        <div class="tracking-box">
+          <h3>Rastreio (simulado)</h3>
+          <ul id="trackingList" class="tracking-list" aria-live="polite">
+            <li class="empty">Nenhuma operação em andamento</li>
+          </ul>
+        </div>
+
+        <div class="log-box">
+          <h4>Ações recentes</h4>
+          <pre id="logs" class="logs" aria-live="polite">—</pre>
+        </div>
+
+        <div class="controls-row">
+          <button id="btnReset" class="ctrl">Resetar Logs</button>
+          <button id="btnSimNet" class="ctrl">Simular rede</button>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="panel-foot muted">Equipamento de demonstração — não usar em situações reais</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
